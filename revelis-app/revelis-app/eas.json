@@ -1,0 +1,50 @@
+{
+  "cli": {
+    "version": ">= 10.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "EXPO_PUBLIC_IS_MOCK": "false",
+        "EXPO_PUBLIC_API_URL": "https://revelis-api-proxy.thisissatyajit05.workers.dev",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://placeholder.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "placeholder-anon-key",
+        "EXPO_PUBLIC_RAZORPAY_KEY_ID": "rzp_test_placeholder"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "preview",
+        "EXPO_PUBLIC_IS_MOCK": "false",
+        "EXPO_PUBLIC_API_URL": "https://revelis-api-proxy.thisissatyajit05.workers.dev",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://placeholder-supabase-url.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "placeholder-anon-key",
+        "EXPO_PUBLIC_RAZORPAY_KEY_ID": "rzp_test_placeholder"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_PUBLIC_IS_MOCK": "false",
+        "EXPO_PUBLIC_API_URL": "https://revelis-api-proxy.thisissatyajit05.workers.dev",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://placeholder-supabase-url.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "placeholder-anon-key",
+        "EXPO_PUBLIC_RAZORPAY_KEY_ID": "rzp_live_placeholder"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reveli - App Preview</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#030406;color:#F6F7FB;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;min-height:100vh;padding:40px 20px}
+.header{text-align:center;margin-bottom:48px}
+.header h1{font-size:48px;font-weight:700;background:linear-gradient(135deg,#FF3E9E,#8F5CFF,#2C7BFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.header p{color:#A7ACBA;font-size:16px;letter-spacing:0.5px}
+.section-label{color:#A7ACBA;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin:40px 0 16px;padding-left:8px;border-left:3px solid #8F5CFF}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;margin-bottom:32px}
+.phone{width:195px;height:422px;border-radius:24px;background:#0B0D12;border:1px solid #2A2D36;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;position:relative}
+.phone:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(143,92,255,0.15)}
+.phone-notch{width:80px;height:6px;background:#030406;border-radius:0 0 8px 8px;margin:0 auto;position:relative;z-index:2}
+.phone-content{padding:8px 10px;height:calc(100% - 6px);display:flex;flex-direction:column;overflow:hidden}
+.screen-title{font-size:9px;font-weight:600;color:#A7ACBA;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.screen-num{font-size:8px;color:#6D7280;position:absolute;top:10px;right:10px}
+.glass{background:rgba(17,19,26,0.9);border:1px solid rgba(42,45,54,0.5);border-radius:12px;padding:8px;margin-bottom:6px}
+.glass-sm{background:rgba(17,19,26,0.9);border:1px solid rgba(42,45,54,0.5);border-radius:8px;padding:6px;margin-bottom:4px}
+.gradient-btn{background:linear-gradient(135deg,#FF3E9E,#8F5CFF,#2C7BFF);border-radius:14px;padding:6px 12px;text-align:center;font-size:8px;font-weight:600;color:#fff;margin-top:auto}
+.gradient-text{background:linear-gradient(135deg,#FF3E9E,#8F5CFF,#2C7BFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-ring{width:60px;height:60px;border-radius:50%;background:conic-gradient(#FF3E9E,#8F5CFF,#2C7BFF,#FF3E9E);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.gradient-ring-inner{width:50px;height:50px;border-radius:50%;background:#0B0D12}
+.chip{display:inline-block;background:rgba(143,92,255,0.15);border:1px solid rgba(143,92,255,0.3);border-radius:10px;padding:3px 7px;font-size:7px;color:#B05CFF;margin:2px}
+.chip-row{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}
+.bar{height:4px;border-radius:2px;margin:3px 0}
+.bar-pink{background:linear-gradient(90deg,#FF3E9E,#F556B2);width:75%}
+.bar-purple{background:linear-gradient(90deg,#8F5CFF,#B05CFF);width:60%}
+.bar-blue{background:linear-gradient(90deg,#2C7BFF,#45C7FF);width:85%}
+.bar-green{background:#32E875;width:70%}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.dot-pink{background:#FF3E9E}
+.dot-purple{background:#8F5CFF}
+.dot-blue{background:#2C7BFF}
+.dot-green{background:#32E875}
+.dot-warn{background:#FFB84D}
+.dot-danger{background:#FF3B5F}
+.avatar{width:20px;height:20px;border-radius:50%;display:inline-block;border:1.5px solid #2A2D36}
+.av1{background:linear-gradient(135deg,#FF3E9E,#8F5CFF)}
+.av2{background:linear-gradient(135deg,#8F5CFF,#2C7BFF)}
+.av3{background:linear-gradient(135deg,#2C7BFF,#45C7FF)}
+.input{background:#11131A;border:1px solid #2A2D36;border-radius:8px;padding:5px 8px;font-size:7px;color:#6D7280;width:100%;margin:3px 0}
+.otp-box{display:inline-block;width:22px;height:28px;background:#11131A;border:1px solid #3D4252;border-radius:6px;margin:0 2px;text-align:center;line-height:28px;font-size:10px;color:#F6F7FB}
+.hero-img{background:linear-gradient(135deg,#1a0a2e,#0d1b3e,#0a0e1a);border-radius:12px;height:80px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,#0B0D12)}
+.stat-box{text-align:center;flex:1}
+.stat-num{font-size:12px;font-weight:700}
+.stat-label{font-size:6px;color:#A7ACBA}
+.row{display:flex;gap:6px;align-items:center}
+.row-between{display:flex;justify-content:space-between;align-items:center}
+.col{display:flex;flex-direction:column}
+.flex1{flex:1}
+.text-xs{font-size:7px}
+.text-sm{font-size:8px}
+.text-md{font-size:10px}
+.text-lg{font-size:14px}
+.text-xl{font-size:18px}
+.text-muted{color:#6D7280}
+.text-secondary{color:#A7ACBA}
+.text-pink{color:#FF3E9E}
+.text-purple{color:#8F5CFF}
+.text-blue{color:#2C7BFF}
+.text-green{color:#32E875}
+.text-warn{color:#FFB84D}
+.text-danger{color:#FF3B5F}
+.fw600{font-weight:600}
+.fw700{font-weight:700}
+.mt4{margin-top:4px}
+.mt6{margin-top:6px}
+.mt8{margin-top:8px}
+.mb4{margin-bottom:4px}
+.mb6{margin-bottom:6px}
+.gap4{gap:4px}
+.gap6{gap:6px}
+.center{text-align:center}
+.tab-bar{display:flex;justify-content:space-around;padding:6px 0;border-top:1px solid #2A2D36;margin-top:auto}
+.tab-item{text-align:center;font-size:6px;color:#6D7280}
+.tab-active{color:#FF3E9E}
+.tab-dot{width:3px;height:3px;border-radius:50%;background:#FF3E9E;margin:2px auto 0}
+.msg-bubble{border-radius:10px;padding:5px 8px;font-size:7px;max-width:75%;margin:3px 0}
+.msg-sent{background:linear-gradient(135deg,#8F5CFF,#2C7BFF);margin-left:auto;color:#fff}
+.msg-recv{background:#11131A;border:1px solid #2A2D36;color:#A7ACBA}
+.sos-btn{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#FF3B5F,#FF3E9E);display:flex;align-items:center;justify-content:center;margin:12px auto;font-size:14px;font-weight:700;color:#fff;box-shadow:0 0 24px rgba(255,59,95,0.4)}
+.step-indicator{display:flex;gap:3px;margin:4px 0}
+.step{flex:1;height:3px;border-radius:2px;background:#2A2D36}
+.step-active{background:linear-gradient(90deg,#FF3E9E,#8F5CFF)}
+.step-done{background:#32E875}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.photo-cell{background:linear-gradient(135deg,#1a0a2e,#0d1b3e);border-radius:4px;height:32px}
+.night-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.night-cell{background:#11131A;border:1px solid #2A2D36;border-radius:6px;padding:4px;text-align:center;font-size:7px}
+.night-cell.selected{border-color:#8F5CFF;background:rgba(143,92,255,0.1)}
+.zone{border-radius:8px;border:1px dashed #3D4252;padding:6px;text-align:center;font-size:7px;margin:3px 0}
+.zone-vip{border-color:#FFB84D;color:#FFB84D}
+.zone-premium{border-color:#8F5CFF;color:#8F5CFF}
+.zone-general{border-color:#2C7BFF;color:#2C7BFF}
+.chart-bars{display:flex;align-items:flex-end;gap:3px;height:40px;margin:6px 0}
+.chart-bar{flex:1;border-radius:2px 2px 0 0;min-height:4px}
+.threat-meter{height:8px;border-radius:4px;background:linear-gradient(90deg,#32E875,#FFB84D,#FF3B5F);position:relative;margin:6px 0}
+.threat-dot{width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #030406;position:absolute;top:0}
+.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(3,4,6,0.92);z-index:100;align-items:center;justify-content:center;cursor:pointer}
+.overlay.active{display:flex}
+.overlay-phone{width:390px;height:844px;border-radius:48px;background:#0B0D12;border:2px solid #2A2D36;overflow:hidden;transform:scale(0.85)}
+.overlay-phone .phone-content{padding:20px 24px;height:calc(100% - 12px)}
+.overlay-phone .screen-title{font-size:14px;margin-bottom:12px}
+.overlay-phone .screen-num{font-size:12px;top:24px;right:24px}
+.overlay-phone .glass{padding:16px;margin-bottom:12px;border-radius:20px}
+.overlay-phone .glass-sm{padding:12px;margin-bottom:8px;border-radius:14px}
+.overlay-phone .gradient-btn{padding:14px 24px;font-size:15px;border-radius:24px}
+.overlay-phone .chip{padding:6px 14px;font-size:12px;border-radius:16px;margin:3px}
+.overlay-phone .input{padding:12px 16px;font-size:13px;border-radius:14px;margin:6px 0}
+.overlay-phone .text-xs{font-size:12px}
+.overlay-phone .text-sm{font-size:14px}
+.overlay-phone .text-md{font-size:17px}
+.overlay-phone .text-lg{font-size:24px}
+.overlay-phone .text-xl{font-size:32px}
+.overlay-phone .stat-num{font-size:22px}
+.overlay-phone .stat-label{font-size:11px}
+.overlay-phone .bar{height:8px;margin:6px 0}
+.overlay-phone .hero-img{height:180px;border-radius:20px;margin-bottom:12px}
+.overlay-phone .otp-box{width:44px;height:56px;font-size:20px;line-height:56px;border-radius:12px;margin:0 4px}
+.overlay-phone .avatar{width:40px;height:40px}
+.overlay-phone .msg-bubble{padding:10px 16px;font-size:14px;margin:6px 0}
+.overlay-phone .sos-btn{width:140px;height:140px;font-size:28px;margin:24px auto}
+.overlay-phone .tab-bar{padding:12px 0}
+.overlay-phone .tab-item{font-size:11px}
+.overlay-phone .phone-notch{width:160px;height:12px;border-radius:0 0 16px 16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Reveli - App Preview</h1>
+<p>45 Screens | Premium Dark iOS | Production Architecture</p>
+</div>
+
+<div id="overlay" class="overlay" onclick="this.classList.remove('active')">
+<div class="overlay-phone" onclick="event.stopPropagation()">
+<div class="phone-notch"></div>
+<div class="phone-content" id="overlay-content"></div>
+</div>
+</div>
+
+<!-- AUTH FLOW -->
+<div class="section-label">Auth Flow (7 Screens)</div>
+<div class="grid">
+
+<!-- 1 Splash -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="align-items:center;justify-content:center">
+<span class="screen-num">1</span>
+<div class="gradient-ring"><div class="gradient-ring-inner"></div></div>
+<div class="text-lg fw700 gradient-text mt8">Reveli</div>
+<div class="text-xs text-muted mt4">Your Navratri. Reimagined.</div>
+</div>
+</div>
+
+<!-- 2 Welcome -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">2</span>
+<div class="screen-title">Welcome</div>
+<div class="text-md fw700 mt8">Discover Your<br><span class="gradient-text">Perfect Navratri</span></div>
+<div class="glass mt8">
+<div class="row gap4"><div class="dot dot-pink"></div><div class="col"><div class="text-xs fw600">AI-Powered Matching</div><div class="text-xs text-muted">Find your vibe</div></div></div>
+</div>
+<div class="glass">
+<div class="row gap4"><div class="dot dot-purple"></div><div class="col"><div class="text-xs fw600">Social + Safe</div><div class="text-xs text-muted">Verified connections</div></div></div>
+</div>
+<div class="glass">
+<div class="row gap4"><div class="dot dot-blue"></div><div class="col"><div class="text-xs fw600">Premium Experience</div><div class="text-xs text-muted">Zero hassle booking</div></div></div>
+</div>
+<div class="gradient-btn">Get Started</div>
+</div>
+</div>
+
+<!-- 3 Login -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">3</span>
+<div class="screen-title">Login</div>
+<div class="text-md fw700 mt8">Log In</div>
+<div class="text-xs text-muted mb6">Enter your phone number</div>
+<div class="input">+91 | Phone number</div>
+<div class="gradient-btn mt6">Continue</div>
+<div class="center mt8"><div class="text-xs text-muted">or continue with</div></div>
+<div class="row mt6" style="justify-content:center;gap:12px">
+<div class="glass-sm" style="padding:8px 16px"><div class="text-xs">Google</div></div>
+<div class="glass-sm" style="padding:8px 16px"><div class="text-xs">Apple</div></div>
+</div>
+<div class="text-xs text-muted center mt8">By continuing, you agree to our Terms</div>
+</div>
+</div>
+
+<!-- 4 OTP -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">4</span>
+<div class="screen-title">OTP Verify</div>
+<div class="text-md fw700 mt8">Verify OTP</div>
+<div class="text-xs text-muted mb6">Code sent to +91 98XXX XXXXX</div>
+<div class="center mt8">
+<span class="otp-box">4</span><span class="otp-box">2</span><span class="otp-box">9</span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span>
+</div>
+<div class="text-xs text-muted center mt8">Resend in 28s</div>
+<div class="gradient-btn">Verify</div>
+</div>
+</div>
+
+<!-- 5 City Select -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">5</span>
+<div class="screen-title">City Select</div>
+<div class="text-md fw700">Select Your City</div>
+<div class="text-xs text-muted mb6">We will show events near you</div>
+<div class="chip-row">
+<span class="chip" style="border-color:#FF3E9E;color:#FF3E9E">Ahmedabad</span>
+<span class="chip">Surat</span>
+<span class="chip">Vadodara</span>
+<span class="chip">Rajkot</span>
+<span class="chip">Mumbai</span>
+<span class="chip">Pune</span>
+<span class="chip">Delhi</span>
+<span class="chip">Bangalore</span>
+<span class="chip">Hyderabad</span>
+<span class="chip">Jaipur</span>
+<span class="chip">Indore</span>
+<span class="chip">Chennai</span>
+</div>
+<div class="gradient-btn">Continue</div>
+</div>
+</div>
+
+<!-- 6 Interest DNA -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">6</span>
+<div class="screen-title">Interest DNA</div>
+<div class="text-md fw700">Your Interest <span class="gradient-text">DNA</span></div>
+<div class="text-xs text-muted mb6">Select what excites you</div>
+<div class="chip-row">
+<span class="chip" style="border-color:#FF3E9E;color:#FF3E9E">Traditional Garba</span>
+<span class="chip" style="border-color:#8F5CFF;color:#8F5CFF">DJ Garba</span>
+<span class="chip">Celebrity Night</span>
+<span class="chip" style="border-color:#2C7BFF;color:#2C7BFF">Premium Venues</span>
+<span class="chip">Family Friendly</span>
+<span class="chip" style="border-color:#FF3E9E;color:#FF3E9E">Food Court</span>
+<span class="chip">Photography</span>
+<span class="chip">Competition</span>
+</div>
+<div class="gradient-btn">Continue</div>
+</div>
+</div>
+
+<!-- 7 DNA Result -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="align-items:center">
+<span class="screen-num">7</span>
+<div class="screen-title">DNA Result</div>
+<div class="gradient-ring mt6"><div class="gradient-ring-inner" style="display:flex;align-items:center;justify-content:center"><span class="text-xs fw700 gradient-text">DNA</span></div></div>
+<div class="text-md fw700 mt6">The <span class="gradient-text">Explorer</span></div>
+<div class="text-xs text-muted center mt4">Loves variety, premium experiences, and social connections</div>
+<div class="glass mt6" style="width:100%">
+<div class="row-between"><span class="text-xs">Traditional</span><span class="text-xs text-pink">78%</span></div><div class="bar bar-pink"></div>
+<div class="row-between mt4"><span class="text-xs">Social</span><span class="text-xs text-purple">92%</span></div><div class="bar bar-purple" style="width:92%"></div>
+<div class="row-between mt4"><span class="text-xs">Premium</span><span class="text-xs text-blue">65%</span></div><div class="bar bar-blue" style="width:65%"></div>
+</div>
+<div class="gradient-btn" style="width:100%">Enter Reveli</div>
+</div>
+</div>
+
+</div>
+
+<!-- DISCOVERY FLOW -->
+<div class="section-label">Discovery (5 Screens)</div>
+<div class="grid">
+
+<!-- 8 Home -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">8</span>
+<div class="row-between"><div class="text-sm fw600">Hey, NiR</div><div class="avatar av1"></div></div>
+<div class="input mt4">Search events, venues, artists...</div>
+<div class="hero-img mt4"><span class="text-xs fw600" style="z-index:1">Featured Event</span></div>
+<div class="row-between"><span class="text-xs fw600">Trending Near You</span><span class="text-xs text-pink">See All</span></div>
+<div class="row mt4 gap4">
+<div class="glass-sm flex1"><div style="height:28px;background:linear-gradient(135deg,#1a0a2e,#2d1050);border-radius:6px;margin-bottom:4px"></div><div class="text-xs fw600">Garba Night</div><div class="text-xs text-muted">Ahmedabad</div></div>
+<div class="glass-sm flex1"><div style="height:28px;background:linear-gradient(135deg,#0d1b3e,#1a2d5e);border-radius:6px;margin-bottom:4px"></div><div class="text-xs fw600">DJ Dandiya</div><div class="text-xs text-muted">Surat</div></div>
+</div>
+<div class="tab-bar"><div class="tab-item tab-active">Home<div class="tab-dot"></div></div><div class="tab-item">Explore</div><div class="tab-item">Bookings</div><div class="tab-item">Profile</div></div>
+</div>
+</div>
+
+<!-- 9 Search -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">9</span>
+<div class="screen-title">Search</div>
+<div class="input">Events, venues, artists...</div>
+<div class="chip-row"><span class="chip">Tonight</span><span class="chip">This Week</span><span class="chip">Free</span><span class="chip">VIP</span></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:24px;height:24px;background:linear-gradient(135deg,#1a0a2e,#2d1050);border-radius:6px"></div><div class="col"><div class="text-xs fw600">Navratri Mahotsav</div><div class="text-xs text-muted">Oct 3 - Ahmedabad</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:24px;height:24px;background:linear-gradient(135deg,#0d1b3e,#1a2d5e);border-radius:6px"></div><div class="col"><div class="text-xs fw600">Falguni Pathak Live</div><div class="text-xs text-muted">Oct 5 - Mumbai</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:24px;height:24px;background:linear-gradient(135deg,#1a2d1a,#0a2d2d);border-radius:6px"></div><div class="col"><div class="text-xs fw600">Royal Garba Night</div><div class="text-xs text-muted">Oct 7 - Vadodara</div></div></div></div>
+</div>
+</div>
+
+<!-- 10 Swipe/Explore -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">10</span>
+<div class="screen-title">Explore</div>
+<div class="glass" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
+<div style="width:100%;height:100px;background:linear-gradient(135deg,#1a0a2e,#2d1050,#0d1b3e);border-radius:10px;margin-bottom:8px"></div>
+<div class="text-sm fw700">Grand Garba Night</div>
+<div class="text-xs text-muted">Oct 5 | Ahmedabad</div>
+<div class="row mt4 gap4"><span class="chip" style="border-color:#32E875;color:#32E875">92% Match</span><span class="chip">2.5km</span></div>
+</div>
+<div class="row mt4" style="justify-content:center;gap:24px">
+<div style="width:32px;height:32px;border-radius:50%;border:1px solid #FF3B5F;display:flex;align-items:center;justify-content:center;font-size:12px;color:#FF3B5F">X</div>
+<div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#FF3E9E,#8F5CFF);display:flex;align-items:center;justify-content:center;font-size:12px">*</div>
+</div>
+</div>
+</div>
+
+<!-- 11 AI Planner -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">11</span>
+<div class="screen-title">Reveli AI</div>
+<div class="text-sm fw700 gradient-text">Reveli AI</div>
+<div class="msg-bubble msg-recv mt6">Hey NiR! What are you in the mood for this Navratri?</div>
+<div class="msg-bubble msg-sent mt4">Plan my Navratri week</div>
+<div class="msg-bubble msg-recv mt4">Here is your personalised plan:</div>
+<div class="glass mt4">
+<div class="text-xs fw600">Night 1 - Oct 3</div>
+<div class="text-xs text-muted">Navratri Mahotsav, Ahmedabad</div>
+<div class="text-xs text-pink mt4">92% Match</div>
+</div>
+<div class="glass">
+<div class="text-xs fw600">Night 2 - Oct 4</div>
+<div class="text-xs text-muted">Royal Garba Night, GMDC</div>
+<div class="text-xs text-purple mt4">87% Match</div>
+</div>
+<div class="input" style="margin-top:auto">Ask me anything...</div>
+</div>
+</div>
+
+<!-- 12 Event Detail (counted as discovery) -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">12</span>
+<div class="hero-img"><span class="text-xs fw600" style="z-index:1">Navratri Mahotsav 2026</span></div>
+<div class="row-between">
+<div><div class="text-sm fw700">Navratri Mahotsav</div><div class="text-xs text-muted">GMDC Ground, Ahmedabad</div></div>
+<div class="chip" style="border-color:#32E875;color:#32E875">92%</div>
+</div>
+<div class="row mt4 gap4"><span class="chip">Oct 3-12</span><span class="chip">8PM-2AM</span></div>
+<div class="glass mt4">
+<div class="text-xs fw600 mb4">About</div>
+<div class="text-xs text-muted">The biggest Navratri celebration with live music, traditional garba...</div>
+</div>
+<div class="row gap4"><div class="avatar av1"></div><div class="avatar av2" style="margin-left:-8px"></div><div class="avatar av3" style="margin-left:-8px"></div><span class="text-xs text-muted">12 friends going</span></div>
+<div class="gradient-btn">Book Now - From 499</div>
+</div>
+</div>
+
+</div>
+
+<!-- EVENT DETAIL -->
+<div class="section-label">Event Detail (3 Screens)</div>
+<div class="grid">
+
+<!-- 13 Match Score -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="align-items:center">
+<span class="screen-num">13</span>
+<div class="screen-title">Match Score</div>
+<div class="gradient-ring mt4" style="width:70px;height:70px"><div class="gradient-ring-inner" style="width:58px;height:58px;display:flex;align-items:center;justify-content:center"><span class="text-lg fw700">92<span class="text-xs">%</span></span></div></div>
+<div class="text-xs text-muted mt4">Your Match Score</div>
+<div style="width:100%" class="mt6">
+<div class="row-between"><span class="text-xs">Vibe Match</span><span class="text-xs text-pink">95%</span></div><div class="bar bar-pink" style="width:95%"></div>
+<div class="row-between mt4"><span class="text-xs">Social Match</span><span class="text-xs text-purple">88%</span></div><div class="bar bar-purple" style="width:88%"></div>
+<div class="row-between mt4"><span class="text-xs">Location</span><span class="text-xs text-blue">92%</span></div><div class="bar bar-blue" style="width:92%"></div>
+<div class="row-between mt4"><span class="text-xs">Price Match</span><span class="text-xs text-green">85%</span></div><div class="bar bar-green" style="width:85%"></div>
+</div>
+</div>
+</div>
+
+<!-- 14 Who's Going -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">14</span>
+<div class="screen-title">Who's Going</div>
+<div class="row" style="justify-content:center;gap:4px;margin:8px 0"><div class="avatar av1"></div><div class="avatar av2" style="margin-left:-6px"></div><div class="avatar av3" style="margin-left:-6px"></div></div>
+<div class="text-xs center text-muted mb6">42 people going, 12 friends</div>
+<div class="text-xs fw600 mb4">Friends Going</div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av1" style="width:16px;height:16px"></div><div class="text-xs">Priya Sharma</div><span class="chip" style="font-size:6px">Mutual</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av2" style="width:16px;height:16px"></div><div class="text-xs">Rahul Patel</div><span class="chip" style="font-size:6px">Mutual</span></div></div>
+<div class="text-xs fw600 mt6 mb4">Also Going</div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av3" style="width:16px;height:16px"></div><div class="text-xs">Ananya Desai</div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av1" style="width:16px;height:16px"></div><div class="text-xs">Karan Mehta</div></div></div>
+</div>
+</div>
+
+<!-- 15 Stories -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="padding:0;position:relative">
+<span class="screen-num" style="color:#fff;z-index:2">15</span>
+<div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0a2e,#2d1050,#0d1b3e);border-radius:0 0 24px 24px"></div>
+<div style="position:relative;z-index:1;padding:12px 10px;height:100%;display:flex;flex-direction:column">
+<div class="step-indicator"><div class="step step-done"></div><div class="step step-active"></div><div class="step"></div><div class="step"></div></div>
+<div class="row gap4 mt6"><div class="avatar av1" style="width:16px;height:16px"></div><div class="text-xs fw600">Navratri Mahotsav</div><div class="text-xs text-muted">2h ago</div></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="text-md fw700 center">Best Garba Night<br>of the Year!</div></div>
+<div class="input" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff">Reply to story...</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- SOCIAL -->
+<div class="section-label">Social (4 Screens)</div>
+<div class="grid">
+
+<!-- 16 Chat -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">16</span>
+<div class="screen-title">Chat</div>
+<div class="row gap4 mb6"><div class="avatar av2"></div><div class="col"><div class="text-xs fw600">Priya Sharma</div><div class="text-xs text-muted">Online</div></div></div>
+<div class="msg-bubble msg-recv">Hey! Going to Navratri Mahotsav?</div>
+<div class="msg-bubble msg-sent">Yes! Already booked VIP pass</div>
+<div class="msg-bubble msg-recv">Amazing! We should go together</div>
+<div class="msg-bubble msg-sent">Creating a group now!</div>
+<div class="msg-bubble msg-recv">Perfect, add Rahul too</div>
+<div class="input" style="margin-top:auto">Type a message...</div>
+</div>
+</div>
+
+<!-- 17 Garba Buddy -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">17</span>
+<div class="screen-title">Garba Buddy</div>
+<div class="text-sm fw700">Find Your <span class="gradient-text">Garba Buddy</span></div>
+<div class="text-xs text-muted mb6">Verified people at the same event</div>
+<div class="glass" style="text-align:center">
+<div class="avatar av2" style="width:36px;height:36px;margin:0 auto"></div>
+<div class="text-sm fw600 mt4">Meera Joshi</div>
+<div class="text-xs text-muted">Verified | Ahmedabad</div>
+<div class="chip-row" style="justify-content:center"><span class="chip" style="border-color:#32E875;color:#32E875">88% Match</span><span class="chip">Traditional</span></div>
+<div class="row mt4" style="justify-content:center;gap:8px">
+<div class="gradient-btn" style="margin:0;padding:5px 12px">Connect</div>
+<div class="glass-sm" style="padding:5px 12px;margin:0"><span class="text-xs">Skip</span></div>
+</div>
+</div>
+<div class="glass mt4">
+<div class="row-between"><span class="text-xs fw600">Safety Controls</span></div>
+<div class="row gap4 mt4"><div class="dot dot-green"></div><span class="text-xs">Mutual matches only</span></div>
+<div class="row gap4 mt4"><div class="dot dot-pink"></div><span class="text-xs">Women Safety Mode</span></div>
+</div>
+</div>
+</div>
+
+<!-- 18 Group Booking -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">18</span>
+<div class="screen-title">Group Booking</div>
+<div class="text-sm fw700">Book Together</div>
+<div class="text-xs text-muted mb6">Navratri Mahotsav - 4 members</div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av1" style="width:16px;height:16px"></div><div class="flex1"><div class="text-xs fw600">You</div></div><span class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">Admin</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av2" style="width:16px;height:16px"></div><div class="flex1"><div class="text-xs fw600">Priya Sharma</div></div><span class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">Accepted</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av3" style="width:16px;height:16px"></div><div class="flex1"><div class="text-xs fw600">Rahul Patel</div></div><span class="chip" style="font-size:6px;border-color:#FFB84D;color:#FFB84D">Pending</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="avatar av1" style="width:16px;height:16px"></div><div class="flex1"><div class="text-xs fw600">Karan Mehta</div></div><span class="chip" style="font-size:6px;border-color:#FFB84D;color:#FFB84D">Pending</span></div></div>
+<div class="gradient-btn" style="margin-top:8px">Invite More Friends</div>
+</div>
+</div>
+
+<!-- 19 Group Voting -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">19</span>
+<div class="screen-title">Group Voting</div>
+<div class="text-sm fw700">Vote on Events</div>
+<div class="text-xs text-muted mb6">Your group decides together</div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Navratri Mahotsav</div><div class="text-xs text-muted">GMDC Ground</div></div><div class="col" style="align-items:flex-end"><div class="text-sm fw700 text-pink">3</div><div class="text-xs text-muted">votes</div></div></div><div class="bar bar-pink mt4" style="width:100%"></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Royal Garba Night</div><div class="text-xs text-muted">Palace Ground</div></div><div class="col" style="align-items:flex-end"><div class="text-sm fw700 text-purple">2</div><div class="text-xs text-muted">votes</div></div></div><div class="bar bar-purple mt4" style="width:66%"></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">DJ Dandiya Blast</div><div class="text-xs text-muted">Convention Center</div></div><div class="col" style="align-items:flex-end"><div class="text-sm fw700 text-blue">1</div><div class="text-xs text-muted">vote</div></div></div><div class="bar bar-blue mt4" style="width:33%"></div></div>
+<div class="gradient-btn">Finalize Selection</div>
+</div>
+</div>
+
+</div>
+
+<!-- BOOKING -->
+<div class="section-label">Booking Flow (8 Screens)</div>
+<div class="grid">
+
+<!-- 20 Pass Select -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">20</span>
+<div class="screen-title">Pass Select</div>
+<div class="text-sm fw700">Select Pass</div>
+<div class="glass-sm mt4" style="border-color:#FFB84D"><div class="row-between"><div class="col"><div class="text-xs fw600 text-warn">VIP Pass</div><div class="text-xs text-muted">Front zone, lounge access</div></div><div class="text-sm fw700">2,999</div></div></div>
+<div class="glass-sm" style="border-color:#8F5CFF"><div class="row-between"><div class="col"><div class="text-xs fw600 text-purple">Premium</div><div class="text-xs text-muted">Priority entry, good view</div></div><div class="text-sm fw700">1,499</div></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">General</div><div class="text-xs text-muted">Standard entry</div></div><div class="text-sm fw700">499</div></div></div>
+<div class="row-between mt6"><span class="text-xs text-muted">1 x VIP Pass</span><span class="text-xs fw600">2,999</span></div>
+<div class="gradient-btn">Continue - 2,999</div>
+</div>
+</div>
+
+<!-- 21 Multi Night -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">21</span>
+<div class="screen-title">Multi Night</div>
+<div class="text-sm fw700">Select Nights</div>
+<div class="text-xs text-muted mb6">Save more with multi-night pass</div>
+<div class="night-grid">
+<div class="night-cell selected"><div class="text-xs fw600">Night 1</div><div class="text-xs text-muted">Oct 3</div></div>
+<div class="night-cell selected"><div class="text-xs fw600">Night 2</div><div class="text-xs text-muted">Oct 4</div></div>
+<div class="night-cell"><div class="text-xs fw600">Night 3</div><div class="text-xs text-muted">Oct 5</div></div>
+<div class="night-cell selected"><div class="text-xs fw600">Night 4</div><div class="text-xs text-muted">Oct 6</div></div>
+<div class="night-cell"><div class="text-xs fw600">Night 5</div><div class="text-xs text-muted">Oct 7</div></div>
+<div class="night-cell"><div class="text-xs fw600">Night 6</div><div class="text-xs text-muted">Oct 8</div></div>
+</div>
+<div class="glass mt6"><div class="row-between"><span class="text-xs">3 nights selected</span><span class="text-xs fw600 text-green">Save 15%</span></div></div>
+<div class="gradient-btn">Continue - 7,647</div>
+</div>
+</div>
+
+<!-- 22 Parking -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">22</span>
+<div class="screen-title">Parking</div>
+<div class="text-sm fw700">Add Parking</div>
+<div style="height:80px;background:linear-gradient(135deg,#0d1b3e,#1a2d5e);border-radius:12px;margin:6px 0;display:flex;align-items:center;justify-content:center"><span class="text-xs text-muted">Venue Map</span></div>
+<div class="glass-sm" style="border-color:#FFB84D"><div class="row-between"><div class="col"><div class="text-xs fw600 text-warn">VIP Parking</div><div class="text-xs text-muted">Near gate, covered</div></div><div class="text-xs fw600">299</div></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Standard</div><div class="text-xs text-muted">Open lot, 200m walk</div></div><div class="text-xs fw600">99</div></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">2-Wheeler</div><div class="text-xs text-muted">Dedicated zone</div></div><div class="text-xs fw600">49</div></div></div>
+<div class="gradient-btn">Add Parking - 299</div>
+</div>
+</div>
+
+<!-- 23 Venue Map -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">23</span>
+<div class="screen-title">Venue Map</div>
+<div class="text-sm fw700">Select Zone</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;margin:8px 0">
+<div class="zone zone-vip">VIP Zone - 2,999</div>
+<div class="row gap4"><div class="zone zone-premium flex1">Premium Left - 1,499</div><div class="zone zone-premium flex1">Premium Right - 1,499</div></div>
+<div class="zone zone-general">General Zone - 499</div>
+<div class="row gap4"><div style="flex:1;text-align:center;font-size:7px;color:#6D7280;border:1px dashed #2A2D36;border-radius:8px;padding:10px">Stage</div></div>
+</div>
+<div class="text-xs text-muted center">Tap a zone to select</div>
+</div>
+</div>
+
+<!-- 24 Accessibility -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">24</span>
+<div class="screen-title">Accessibility</div>
+<div class="text-sm fw700">Accessibility Options</div>
+<div class="text-xs text-muted mb6">We want everyone to enjoy</div>
+<div class="glass-sm"><div class="row gap4"><div style="width:14px;height:14px;border:1.5px solid #8F5CFF;border-radius:3px"></div><div class="col"><div class="text-xs fw600">Wheelchair Access</div><div class="text-xs text-muted">Ramp entry, accessible zone</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:14px;height:14px;border:1.5px solid #2A2D36;border-radius:3px"></div><div class="col"><div class="text-xs fw600">Hearing Assistance</div><div class="text-xs text-muted">Sign interpreter, hearing loop</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:14px;height:14px;border:1.5px solid #2A2D36;border-radius:3px"></div><div class="col"><div class="text-xs fw600">Visual Assistance</div><div class="text-xs text-muted">Audio description, large print</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div style="width:14px;height:14px;border:1.5px solid #2A2D36;border-radius:3px"></div><div class="col"><div class="text-xs fw600">Mobility Assistance</div><div class="text-xs text-muted">Reserved seating, rest areas</div></div></div></div>
+<div class="gradient-btn">Continue</div>
+</div>
+</div>
+
+<!-- 25 Checkout -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">25</span>
+<div class="screen-title">Checkout</div>
+<div class="step-indicator"><div class="step step-done"></div><div class="step step-done"></div><div class="step step-done"></div><div class="step step-active"></div></div>
+<div class="text-sm fw700 mt4">Order Summary</div>
+<div class="glass mt4">
+<div class="row-between text-xs"><span>1x VIP Pass</span><span>2,999</span></div>
+<div class="row-between text-xs mt4"><span>VIP Parking</span><span>299</span></div>
+<div class="row-between text-xs mt4"><span>Convenience Fee</span><span>89</span></div>
+<div class="row-between text-xs mt4"><span>Tax (18%)</span><span>610</span></div>
+<div style="border-top:1px solid #2A2D36;margin:6px 0"></div>
+<div class="row-between text-sm fw700"><span>Total</span><span class="gradient-text">3,997</span></div>
+</div>
+<div class="input">Promo code</div>
+<div class="text-xs fw600 mt6 mb4">Payment Method</div>
+<div class="glass-sm" style="border-color:#8F5CFF"><div class="text-xs fw600">UPI</div></div>
+<div class="glass-sm"><div class="text-xs">Credit / Debit Card</div></div>
+<div class="gradient-btn">Pay 3,997</div>
+</div>
+</div>
+
+<!-- 26 Success -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="align-items:center;justify-content:center">
+<span class="screen-num">26</span>
+<div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#32E875,#2C7BFF);display:flex;align-items:center;justify-content:center;font-size:20px">&#10003;</div>
+<div class="text-md fw700 mt6">Booking Confirmed!</div>
+<div class="text-xs text-muted mt4">Your tickets are ready</div>
+<div class="glass mt8" style="width:100%">
+<div class="row-between text-xs"><span class="text-muted">Booking ID</span><span class="fw600">REV-2026-4829</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Event</span><span class="fw600">Navratri Mahotsav</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Date</span><span class="fw600">Oct 3, 2026</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Pass</span><span class="fw600">VIP</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Amount</span><span class="fw600 text-green">3,997</span></div>
+</div>
+<div class="gradient-btn" style="width:100%">View Ticket</div>
+</div>
+</div>
+
+<!-- 27 My Tickets -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">27</span>
+<div class="screen-title">My Tickets</div>
+<div class="chip-row"><span class="chip" style="border-color:#FF3E9E;color:#FF3E9E">Upcoming</span><span class="chip">Past</span><span class="chip">Cancelled</span></div>
+<div class="glass">
+<div class="row gap4">
+<div style="width:40px;height:40px;background:linear-gradient(135deg,#1a0a2e,#2d1050);border-radius:8px"></div>
+<div class="flex1"><div class="text-xs fw600">Navratri Mahotsav</div><div class="text-xs text-muted">Oct 3, 8PM | VIP</div><div class="text-xs text-green mt4">Active</div></div>
+</div>
+<div style="border-top:1px dashed #2A2D36;margin:6px 0"></div>
+<div class="center"><div style="width:40px;height:40px;background:#11131A;border:1px solid #3D4252;border-radius:4px;margin:0 auto;display:flex;align-items:center;justify-content:center"><span class="text-xs text-muted">QR</span></div></div>
+</div>
+<div class="glass">
+<div class="row gap4">
+<div style="width:40px;height:40px;background:linear-gradient(135deg,#0d1b3e,#1a2d5e);border-radius:8px"></div>
+<div class="flex1"><div class="text-xs fw600">DJ Dandiya Blast</div><div class="text-xs text-muted">Oct 5, 9PM | Premium</div><div class="text-xs text-green mt4">Active</div></div>
+</div>
+</div>
+<div class="tab-bar"><div class="tab-item">Home</div><div class="tab-item">Explore</div><div class="tab-item tab-active">Bookings<div class="tab-dot"></div></div><div class="tab-item">Profile</div></div>
+</div>
+</div>
+
+</div>
+
+<!-- POST-EVENT -->
+<div class="section-label">Post-Event (4 Screens)</div>
+<div class="grid">
+
+<!-- 28 Live Map -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">28</span>
+<div class="screen-title">Live Map</div>
+<div style="flex:1;background:linear-gradient(135deg,#0d1b3e,#1a2d5e,#0a1428);border-radius:12px;position:relative;margin:4px 0">
+<div style="position:absolute;top:20%;left:30%;width:8px;height:8px;border-radius:50%;background:#FF3E9E;box-shadow:0 0 8px #FF3E9E"></div>
+<div style="position:absolute;top:40%;left:60%;width:8px;height:8px;border-radius:50%;background:#2C7BFF;box-shadow:0 0 8px #2C7BFF"></div>
+<div style="position:absolute;top:60%;left:45%;width:8px;height:8px;border-radius:50%;background:#32E875;box-shadow:0 0 8px #32E875"></div>
+<div style="position:absolute;top:35%;left:50%;width:8px;height:8px;border-radius:50%;background:#FFB84D;box-shadow:0 0 8px #FFB84D"></div>
+</div>
+<div class="row gap4"><div class="dot dot-pink"></div><span class="text-xs">You</span><div class="dot dot-blue" style="margin-left:8px"></div><span class="text-xs">Friends</span><div class="dot dot-green" style="margin-left:8px"></div><span class="text-xs">Exits</span></div>
+</div>
+</div>
+
+<!-- 29 SOS -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content" style="align-items:center">
+<span class="screen-num">29</span>
+<div class="screen-title" style="width:100%">Emergency SOS</div>
+<div class="text-xs text-muted mb6">Hold to send emergency alert</div>
+<div class="sos-btn">SOS</div>
+<div class="glass mt4" style="width:100%">
+<div class="text-xs fw600 mb4">Quick Actions</div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-danger"></div><span class="text-xs">Medical Help</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-warn"></div><span class="text-xs">Security Desk</span></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-blue"></div><span class="text-xs">Share Location</span></div></div>
+</div>
+</div>
+</div>
+
+<!-- 30 Refund -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">30</span>
+<div class="screen-title">Refund</div>
+<div class="text-sm fw700">Request Refund</div>
+<div class="glass mt4">
+<div class="row-between text-xs"><span class="text-muted">Original Amount</span><span>3,997</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Deductions</span><span class="text-danger">-399</span></div>
+<div style="border-top:1px solid #2A2D36;margin:6px 0"></div>
+<div class="row-between text-sm fw600"><span>Refundable</span><span class="text-green">3,598</span></div>
+</div>
+<div class="text-xs fw600 mt6 mb4">Refund Timeline</div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-green"></div><div class="col"><div class="text-xs fw600">Initiated</div><div class="text-xs text-muted">Just now</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-warn"></div><div class="col"><div class="text-xs fw600">Processing</div><div class="text-xs text-muted">1-2 business days</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot" style="background:#2A2D36"></div><div class="col"><div class="text-xs">Credited to UPI</div><div class="text-xs text-muted">2-3 business days</div></div></div></div>
+<div class="gradient-btn">Confirm Refund</div>
+</div>
+</div>
+
+<!-- 31 Gallery -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">31</span>
+<div class="screen-title">Gallery</div>
+<div class="row-between mb6"><span class="text-sm fw700">Event Gallery</span><span class="text-xs text-pink">48 Photos</span></div>
+<div class="photo-grid">
+<div class="photo-cell" style="background:linear-gradient(135deg,#1a0a2e,#3d1070)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#0d1b3e,#2d4080)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#2d1050,#1a0a2e)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#0a2d2d,#1a4040)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#3d1070,#2d1050)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#1a2d5e,#0d1b3e)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#2d1050,#3d1070)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#0d1b3e,#0a1428)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#1a0a2e,#0d1b3e)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#1a4040,#0a2d2d)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#2d4080,#1a2d5e)"></div>
+<div class="photo-cell" style="background:linear-gradient(135deg,#3d1070,#1a0a2e)"></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- REVIEWS + WHAT'S NEXT -->
+<div class="section-label">Reviews + Recommendations (2 Screens)</div>
+<div class="grid">
+
+<!-- 32 Reviews -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">32</span>
+<div class="screen-title">Reviews</div>
+<div class="row gap4"><div class="text-xl fw700 text-warn">4.8</div><div class="col"><div class="text-xs text-warn">* * * * *</div><div class="text-xs text-muted">342 reviews</div></div></div>
+<div class="glass mt4">
+<div class="row gap4"><div class="avatar av1" style="width:16px;height:16px"></div><div class="col flex1"><div class="text-xs fw600">Priya S.</div><div class="text-xs text-warn">* * * * *</div></div><div class="text-xs text-muted">2d ago</div></div>
+<div class="text-xs text-muted mt4">Best garba event I have attended! Amazing energy and music.</div>
+</div>
+<div class="glass">
+<div class="row gap4"><div class="avatar av2" style="width:16px;height:16px"></div><div class="col flex1"><div class="text-xs fw600">Rahul P.</div><div class="text-xs text-warn">* * * *</div></div><div class="text-xs text-muted">3d ago</div></div>
+<div class="text-xs text-muted mt4">Great organization, VIP was worth it. Food could be better.</div>
+</div>
+<div class="gradient-btn">Write a Review</div>
+</div>
+</div>
+
+<!-- 33 What's Next -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">33</span>
+<div class="screen-title">What's Next</div>
+<div class="text-sm fw700">Events You Might Love</div>
+<div class="text-xs text-muted mb6">Based on your interests</div>
+<div class="glass"><div class="row gap4"><div style="width:36px;height:36px;background:linear-gradient(135deg,#1a0a2e,#2d1050);border-radius:8px"></div><div class="flex1"><div class="text-xs fw600">Dandiya Dhamaka</div><div class="text-xs text-muted">Oct 8 | Surat</div></div><div class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">95%</div></div></div>
+<div class="glass"><div class="row gap4"><div style="width:36px;height:36px;background:linear-gradient(135deg,#0d1b3e,#1a2d5e);border-radius:8px"></div><div class="flex1"><div class="text-xs fw600">Celebrity Garba</div><div class="text-xs text-muted">Oct 10 | Ahmedabad</div></div><div class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">89%</div></div></div>
+<div class="glass"><div class="row gap4"><div style="width:36px;height:36px;background:linear-gradient(135deg,#2d1050,#3d1070);border-radius:8px"></div><div class="flex1"><div class="text-xs fw600">Traditional Night</div><div class="text-xs text-muted">Oct 11 | Vadodara</div></div><div class="chip" style="font-size:6px;border-color:#8F5CFF;color:#8F5CFF">82%</div></div></div>
+</div>
+</div>
+
+</div>
+
+<!-- PROFILE / WALLET / NOTIFICATIONS -->
+<div class="section-label">Profile / Wallet / Notifications (3 Screens)</div>
+<div class="grid">
+
+<!-- 34 Wallet -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">34</span>
+<div class="screen-title">Wallet</div>
+<div class="glass center" style="background:linear-gradient(135deg,rgba(143,92,255,0.15),rgba(44,123,255,0.15))">
+<div class="text-xs text-muted">Balance</div>
+<div class="text-xl fw700 gradient-text">3,598</div>
+<div class="row mt4" style="justify-content:center;gap:8px">
+<div class="gradient-btn" style="margin:0;padding:4px 10px;font-size:7px">Add Money</div>
+<div class="glass-sm" style="padding:4px 10px;margin:0"><span class="text-xs">Withdraw</span></div>
+</div>
+</div>
+<div class="text-xs fw600 mt6 mb4">Transactions</div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Refund Credit</div><div class="text-xs text-muted">Navratri Mahotsav</div></div><div class="text-xs fw600 text-green">+3,598</div></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Booking Payment</div><div class="text-xs text-muted">DJ Dandiya Blast</div></div><div class="text-xs fw600 text-danger">-1,499</div></div></div>
+<div class="glass-sm"><div class="row-between"><div class="col"><div class="text-xs fw600">Cashback</div><div class="text-xs text-muted">First booking bonus</div></div><div class="text-xs fw600 text-green">+150</div></div></div>
+</div>
+</div>
+
+<!-- 35 Profile -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">35</span>
+<div class="screen-title">Profile</div>
+<div style="text-align:center;margin:8px 0">
+<div class="avatar av1" style="width:40px;height:40px;margin:0 auto"></div>
+<div class="text-sm fw700 mt4">NiR</div>
+<div class="text-xs text-muted">Ahmedabad | The Explorer</div>
+</div>
+<div class="row gap4" style="justify-content:center;margin:8px 0">
+<div class="stat-box"><div class="stat-num gradient-text">12</div><div class="stat-label">Events</div></div>
+<div class="stat-box"><div class="stat-num gradient-text">8</div><div class="stat-label">Reviews</div></div>
+<div class="stat-box"><div class="stat-num gradient-text">24</div><div class="stat-label">Friends</div></div>
+</div>
+<div class="glass-sm"><div class="text-xs">My Interest DNA</div></div>
+<div class="glass-sm"><div class="text-xs">Saved Events</div></div>
+<div class="glass-sm"><div class="text-xs">Payment Methods</div></div>
+<div class="glass-sm"><div class="text-xs">Language</div></div>
+<div class="glass-sm"><div class="text-xs">Help & Support</div></div>
+<div class="glass-sm"><div class="text-xs text-danger">Log Out</div></div>
+<div class="tab-bar"><div class="tab-item">Home</div><div class="tab-item">Explore</div><div class="tab-item">Bookings</div><div class="tab-item tab-active">Profile<div class="tab-dot"></div></div></div>
+</div>
+</div>
+
+<!-- 36 Notifications -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">36</span>
+<div class="screen-title">Notifications</div>
+<div class="row-between mb6"><span class="text-sm fw700">Notifications</span><span class="text-xs text-pink">Mark All Read</span></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-green"></div><div class="flex1"><div class="text-xs fw600">Booking Confirmed</div><div class="text-xs text-muted">Your VIP pass for Navratri Mahotsav</div></div><div class="text-xs text-muted">2m</div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-pink"></div><div class="flex1"><div class="text-xs fw600">Buddy Match</div><div class="text-xs text-muted">Meera wants to connect</div></div><div class="text-xs text-muted">1h</div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-purple"></div><div class="flex1"><div class="text-xs fw600">Group Update</div><div class="text-xs text-muted">Rahul joined your group</div></div><div class="text-xs text-muted">2h</div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-warn"></div><div class="flex1"><div class="text-xs fw600">Price Alert</div><div class="text-xs text-muted">DJ Dandiya price dropped 20%</div></div><div class="text-xs text-muted">5h</div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-blue"></div><div class="flex1"><div class="text-xs fw600">Event Reminder</div><div class="text-xs text-muted">Navratri Mahotsav starts tomorrow</div></div><div class="text-xs text-muted">1d</div></div></div>
+</div>
+</div>
+
+</div>
+
+<!-- ORGANIZER -->
+<div class="section-label">Organizer (10 Screens)</div>
+<div class="grid">
+
+<!-- 37 Dashboard -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">37</span>
+<div class="screen-title">Organizer Dashboard</div>
+<div class="row gap4">
+<div class="glass-sm flex1 center"><div class="stat-num text-green">8.2L</div><div class="stat-label">Revenue</div></div>
+<div class="glass-sm flex1 center"><div class="stat-num text-pink">2,847</div><div class="stat-label">Tickets</div></div>
+</div>
+<div class="row gap4">
+<div class="glass-sm flex1 center"><div class="stat-num text-purple">4.8</div><div class="stat-label">Rating</div></div>
+<div class="glass-sm flex1 center"><div class="stat-num text-blue">92%</div><div class="stat-label">Check-in</div></div>
+</div>
+<div class="glass mt4">
+<div class="text-xs fw600 mb4">Sales Trend</div>
+<div class="chart-bars">
+<div class="chart-bar" style="height:40%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:55%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:70%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:60%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:85%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+<div class="chart-bar" style="height:100%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+<div class="chart-bar" style="height:90%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 38 Create Event -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">38</span>
+<div class="screen-title">Create Event</div>
+<div class="text-sm fw700">Create Event</div>
+<div class="input mt4">Event Name</div>
+<div class="input">Description</div>
+<div class="row gap4"><div class="input flex1">Start Date</div><div class="input flex1">End Date</div></div>
+<div class="input">Venue</div>
+<div class="row gap4"><div class="input flex1">Capacity</div><div class="input flex1">Base Price</div></div>
+<div class="input">Category</div>
+<div class="hero-img" style="height:40px"><span class="text-xs text-muted">Upload Cover Image</span></div>
+<div class="gradient-btn">Create Event</div>
+</div>
+</div>
+
+<!-- 39 Marketing -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">39</span>
+<div class="screen-title">Marketing</div>
+<div class="row-between"><span class="text-sm fw700">Campaigns</span><span class="text-xs text-pink">+ New</span></div>
+<div class="glass mt4">
+<div class="row-between"><div class="col"><div class="text-xs fw600">Early Bird Promo</div><div class="text-xs text-muted">20% off, expires Oct 1</div></div><div class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">Active</div></div>
+<div class="row mt4 gap4"><div class="stat-box"><div class="text-xs fw700">1,240</div><div class="stat-label">Reached</div></div><div class="stat-box"><div class="text-xs fw700">342</div><div class="stat-label">Clicks</div></div><div class="stat-box"><div class="text-xs fw700">89</div><div class="stat-label">Converts</div></div></div>
+</div>
+<div class="glass">
+<div class="row-between"><div class="col"><div class="text-xs fw600">Group Discount</div><div class="text-xs text-muted">15% off for 4+ people</div></div><div class="chip" style="font-size:6px;border-color:#FFB84D;color:#FFB84D">Draft</div></div>
+</div>
+</div>
+</div>
+
+<!-- 40 Demand -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">40</span>
+<div class="screen-title">Demand Prediction</div>
+<div class="text-sm fw700">Demand Forecast</div>
+<div class="glass mt4">
+<div class="text-xs fw600 mb4">Predicted Attendance</div>
+<div class="chart-bars" style="height:50px">
+<div class="chart-bar" style="height:60%;background:linear-gradient(#2C7BFF,#45C7FF)"></div>
+<div class="chart-bar" style="height:75%;background:linear-gradient(#2C7BFF,#45C7FF)"></div>
+<div class="chart-bar" style="height:90%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:100%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+<div class="chart-bar" style="height:95%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+<div class="chart-bar" style="height:80%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:70%;background:linear-gradient(#2C7BFF,#45C7FF)"></div>
+<div class="chart-bar" style="height:85%;background:linear-gradient(#8F5CFF,#2C7BFF)"></div>
+<div class="chart-bar" style="height:100%;background:linear-gradient(#FF3E9E,#8F5CFF)"></div>
+</div>
+<div class="row-between text-xs text-muted"><span>N1</span><span>N3</span><span>N5</span><span>N7</span><span>N9</span></div>
+</div>
+<div class="glass">
+<div class="row-between"><span class="text-xs">Peak Night</span><span class="text-xs fw600 text-pink">Night 4 (Oct 6)</span></div>
+<div class="row-between mt4"><span class="text-xs">Expected</span><span class="text-xs fw600">3,200 attendees</span></div>
+<div class="row-between mt4"><span class="text-xs">Confidence</span><span class="text-xs fw600 text-green">87%</span></div>
+</div>
+</div>
+</div>
+
+<!-- 41 Dynamic Pricing -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">41</span>
+<div class="screen-title">Dynamic Pricing</div>
+<div class="text-sm fw700">Price Optimization</div>
+<div class="glass mt4">
+<div class="row-between text-xs"><span>Pass Type</span><span>Base</span><span>Current</span><span>Suggested</span></div>
+<div style="border-top:1px solid #2A2D36;margin:4px 0"></div>
+<div class="row-between text-xs"><span>VIP</span><span>2,999</span><span>2,999</span><span class="text-green">3,499</span></div>
+<div class="row-between text-xs mt4"><span>Premium</span><span>1,499</span><span>1,499</span><span class="text-green">1,799</span></div>
+<div class="row-between text-xs mt4"><span>General</span><span>499</span><span>499</span><span>499</span></div>
+</div>
+<div class="glass">
+<div class="text-xs fw600 mb4">Price Factors</div>
+<div class="row-between text-xs"><span>Demand Level</span><span class="text-pink fw600">High</span></div>
+<div class="bar bar-pink mt4" style="width:85%"></div>
+<div class="row-between text-xs mt4"><span>Remaining Capacity</span><span class="text-warn fw600">32%</span></div>
+<div class="bar" style="background:#FFB84D;width:32%"></div>
+</div>
+<div class="gradient-btn">Apply Suggested Prices</div>
+</div>
+</div>
+
+<!-- 42 Analytics -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">42</span>
+<div class="screen-title">Analytics</div>
+<div class="text-sm fw700">Live Analytics</div>
+<div class="row gap4 mt4">
+<div class="glass-sm flex1 center"><div class="stat-num text-green" style="font-size:14px">1,847</div><div class="stat-label">Live Now</div></div>
+<div class="glass-sm flex1 center"><div class="stat-num text-pink" style="font-size:14px">9PM</div><div class="stat-label">Peak Hour</div></div>
+</div>
+<div class="glass mt4">
+<div class="text-xs fw600 mb4">Hourly Check-ins</div>
+<div class="chart-bars" style="height:36px">
+<div class="chart-bar" style="height:20%;background:#2C7BFF"></div>
+<div class="chart-bar" style="height:35%;background:#2C7BFF"></div>
+<div class="chart-bar" style="height:65%;background:#8F5CFF"></div>
+<div class="chart-bar" style="height:100%;background:#FF3E9E"></div>
+<div class="chart-bar" style="height:85%;background:#FF3E9E"></div>
+<div class="chart-bar" style="height:50%;background:#8F5CFF"></div>
+</div>
+<div class="row-between text-xs text-muted"><span>7PM</span><span>8PM</span><span>9PM</span><span>10PM</span><span>11PM</span><span>12AM</span></div>
+</div>
+<div class="glass">
+<div class="row-between text-xs"><span>Check-in Rate</span><span class="fw600 text-green">92%</span></div>
+<div class="row-between text-xs mt4"><span>No-shows</span><span class="fw600 text-warn">8%</span></div>
+<div class="row-between text-xs mt4"><span>Avg Dwell Time</span><span class="fw600">3.2 hours</span></div>
+</div>
+</div>
+</div>
+
+<!-- 43 Payout -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">43</span>
+<div class="screen-title">Payout</div>
+<div class="glass center" style="background:linear-gradient(135deg,rgba(50,232,117,0.1),rgba(44,123,255,0.1))">
+<div class="text-xs text-muted">Total Earnings</div>
+<div class="text-xl fw700 text-green">8,24,500</div>
+</div>
+<div class="row gap4 mt4">
+<div class="glass-sm flex1 center"><div class="text-xs fw700 text-warn">2,45,000</div><div class="stat-label">Pending</div></div>
+<div class="glass-sm flex1 center"><div class="text-xs fw700 text-green">5,79,500</div><div class="stat-label">Paid</div></div>
+</div>
+<div class="text-xs fw600 mt6 mb4">Next Payout: Oct 15</div>
+<div class="glass-sm"><div class="row-between text-xs"><span>Sep 28 Payout</span><span class="text-green">+1,85,000</span></div></div>
+<div class="glass-sm"><div class="row-between text-xs"><span>Sep 21 Payout</span><span class="text-green">+2,12,000</span></div></div>
+<div class="glass-sm"><div class="row-between text-xs"><span>Sep 14 Payout</span><span class="text-green">+1,82,500</span></div></div>
+</div>
+</div>
+
+<!-- 44 Reconciliation -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">44</span>
+<div class="screen-title">Reconciliation</div>
+<div class="text-sm fw700">Settlements</div>
+<div class="chip-row"><span class="chip" style="border-color:#FFB84D;color:#FFB84D">Pending (3)</span><span class="chip" style="border-color:#32E875;color:#32E875">Completed (12)</span></div>
+<div class="glass mt4">
+<div class="row-between text-xs"><span class="fw600">Night 1 - Oct 3</span><span class="chip" style="font-size:6px;border-color:#32E875;color:#32E875">Settled</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Gross</span><span>3,42,000</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Platform Fee</span><span class="text-danger">-34,200</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Tax</span><span class="text-danger">-61,560</span></div>
+<div style="border-top:1px solid #2A2D36;margin:4px 0"></div>
+<div class="row-between text-xs fw600"><span>Net</span><span class="text-green">2,46,240</span></div>
+</div>
+<div class="glass">
+<div class="row-between text-xs"><span class="fw600">Night 2 - Oct 4</span><span class="chip" style="font-size:6px;border-color:#FFB84D;color:#FFB84D">Pending</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Gross</span><span>4,18,000</span></div>
+<div class="row-between text-xs mt4"><span class="text-muted">Expected Net</span><span>3,01,000</span></div>
+</div>
+</div>
+</div>
+
+<!-- 45 Fraud Control -->
+<div class="phone" onclick="expand(this)">
+<div class="phone-notch"></div>
+<div class="phone-content">
+<span class="screen-num">45</span>
+<div class="screen-title">Fraud Control</div>
+<div class="text-sm fw700">Threat Level</div>
+<div class="threat-meter"><div class="threat-dot" style="left:25%"></div></div>
+<div class="row-between text-xs mb6"><span class="text-green">Low</span><span class="text-warn">Medium</span><span class="text-danger">High</span></div>
+<div class="glass">
+<div class="text-xs fw600 mb4">Active Alerts</div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-danger"></div><div class="flex1"><div class="text-xs fw600">Bot Detection</div><div class="text-xs text-muted">12 suspicious requests blocked</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-warn"></div><div class="flex1"><div class="text-xs fw600">Duplicate Bookings</div><div class="text-xs text-muted">3 potential duplicates flagged</div></div></div></div>
+<div class="glass-sm"><div class="row gap4"><div class="dot dot-green"></div><div class="flex1"><div class="text-xs fw600">Velocity Check</div><div class="text-xs text-muted">All normal</div></div></div></div>
+</div>
+<div class="glass">
+<div class="row-between text-xs"><span>Bot Protection</span><span class="text-green fw600">ON</span></div>
+<div class="row-between text-xs mt4"><span>Duplicate Block</span><span class="text-green fw600">ON</span></div>
+<div class="row-between text-xs mt4"><span>Geo Fencing</span><span class="text-muted fw600">OFF</span></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:40px 0;color:#6D7280;font-size:13px">
+Reveli - 45 Screens | Built with Expo 54 + TypeScript + Fastify + Supabase
+</div>
+
+<script>
+function expand(el){
+var oc=document.getElementById('overlay-content');
+var src=el.querySelector('.phone-content');
+oc.innerHTML=src.innerHTML;
+document.getElementById('overlay').classList.add('active');
+}
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape')document.getElementById('overlay').classList.remove('active');
+});
+</script>
+
+</body>
+</html>

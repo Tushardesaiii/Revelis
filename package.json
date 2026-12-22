@@ -1,0 +1,11 @@
+{
+  "name": "revelis-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "local": "concurrently --kill-others --names \"backend,expo,dashboard\" -c \"blue,magenta,cyan\" \"cd backend && npm run dev\" \"cd revelis-app/revelis-app && npx expo start\" \"cd revelis-app/revelis-dashboard && npx next dev -p 3001\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.next/
+.expo/
+coverage/
+
+# Logs
+*.log
+
+# IDE and local files
+.vscode/
+.idea/
+.claude/
+.lyzo/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.keystore
+
+# Temporary files
+*.tmp
+*.cache

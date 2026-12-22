@@ -1,0 +1,55 @@
+# ── Monorepo root .gitignore ───────────────────────────────────────────────
+# Each app (revelis-app, revelis-dashboard, revelis-onground-app) also has its
+# own .gitignore; these rules are repo-wide and cover the gaps between them.
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Dependencies
+node_modules/
+**/node_modules/
+.pnp
+.pnp.*
+
+# Build / cache output
+**/.next/
+**/out/
+**/build/
+**/dist/
+**/.expo/
+**/web-build/
+*.tsbuildinfo
+**/.metro-health-check*
+
+# Native build dirs (Expo prebuild / CocoaPods) — generated, large
+**/ios/
+**/android/
+
+# Env & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Sensitive business documents — keep these out of the shared repo
+*.pdf
+Business_License_*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+.watchman-cookie*

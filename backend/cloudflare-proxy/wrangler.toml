@@ -1,0 +1,9 @@
+# Cloudflare Worker config for the Revelis API edge proxy.
+# Deploy: from this folder run `npx wrangler login` once, then `npx wrangler deploy`.
+# The deploy prints the public URL: https://revelis-api-proxy.<your-subdomain>.workers.dev
+name = "revelis-api-proxy"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+# Enables the *.workers.dev URL for this Worker (no custom domain needed).
+workers_dev = true

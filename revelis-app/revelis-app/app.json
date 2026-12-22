@@ -1,0 +1,118 @@
+{
+  "expo": {
+    "name": "Revelis",
+    "slug": "revelis",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-logo.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "revelis",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#030406"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.speedaiapps.revelisapp",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Revelis uses your location to show events near you.",
+        "NSCameraUsageDescription": "Revelis uses your camera for profile photos, QR scanning, and capturing story photos & videos.",
+        "NSMicrophoneUsageDescription": "Revelis uses your microphone to record audio for your story videos.",
+        "NSPhotoLibraryUsageDescription": "Revelis accesses your photos for profile, reviews, and stories.",
+        "NSUserTrackingUsageDescription": "Revelis uses this to show you personalised event recommendations.",
+        "LSApplicationQueriesSchemes": [
+          "upi",
+          "tez",
+          "phonepe",
+          "paytmmp",
+          "gpay",
+          "credpay",
+          "bhim"
+        ]
+      },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-logo.png",
+        "backgroundColor": "#030406"
+      },
+      "package": "com.speedaiapps.revelisapp",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-font",
+        {
+          "fonts": []
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-asset",
+      [
+        "expo-notifications",
+        {
+          "color": "#FF4FA3"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Revelis uses your location to show events near you.",
+          "locationWhenInUsePermission": "Revelis uses your location to show events near you.",
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ],
+      "./plugins/withAndroidQueries",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Revelis uses your camera to capture photos and videos for your stories.",
+          "microphonePermission": "Revelis uses your microphone to record audio for your story videos.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3e439351-d80b-445e-8d2d-4db81aac91ca"
+      }
+    },
+    "owner": ""
+  }
+}

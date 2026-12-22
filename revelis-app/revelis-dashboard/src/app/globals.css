@@ -1,0 +1,349 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Revelis Dashboard — design system
+   Mirrors the mobile apps' dark neon theme (pink → purple → blue gradient,
+   near-black surfaces, Poppins type).
+---------------------------------------------------------------------------- */
+
+@theme {
+  /* Base backgrounds */
+  --color-app-black: #030406;
+  --color-app-surface: #0b0d12;
+  --color-app-card: #11131a;
+  --color-app-elevated: #161922;
+  --color-stroke: #2a2d36;
+  --color-bright-stroke: #3d4252;
+
+  /* Typography */
+  --color-text-primary: #f6f7fb;
+  --color-text-secondary: #a7acba;
+  --color-text-muted: #6d7280;
+
+  /* Neon accent palette */
+  --color-neon-pink: #ff3e9e;
+  --color-neon-hot: #f556b2;
+  --color-neon-purple: #8f5cff;
+  --color-neon-violet: #b05cff;
+  --color-neon-blue: #2c7bff;
+  --color-neon-cyan: #45c7ff;
+
+  /* Status */
+  --color-success: #32e875;
+  --color-warning: #ffb84d;
+  --color-danger: #ff3b5f;
+
+  /* Radii */
+  --radius-chip: 14px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --background: #030406;
+  --foreground: #f6f7fb;
+  /* Tell the browser this is a dark UI so native controls + autofill render
+     with a dark background instead of the light-blue Chrome autofill fill. */
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The signature 6-stop gradient used across the brand */
+.brand-gradient {
+  background-image: linear-gradient(
+    100deg,
+    #ff3e9e 0%,
+    #f556b2 22%,
+    #b05cff 48%,
+    #8f5cff 64%,
+    #2c7bff 86%,
+    #45c7ff 100%
+  );
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(100deg, #ff3e9e, #b05cff, #2c7bff, #45c7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-pink {
+  box-shadow: 0 0 0 1px rgba(255, 62, 158, 0.4), 0 8px 40px -12px rgba(255, 62, 158, 0.55);
+}
+
+/* Keep the dark input background when the browser autofills a saved value
+   (Chrome/Safari otherwise force a light blue/white fill). */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #f6f7fb !important;
+  caret-color: #f6f7fb;
+  -webkit-box-shadow: 0 0 0 1000px #161922 inset !important;
+  box-shadow: 0 0 0 1000px #161922 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ----------------------------------------------------------------------------
+   Shimmer border — the restrained primary-CTA treatment from revelis-app.
+   Deep-black fill (#0D0D0F) with a thin rotating grey gradient edge (3s spin).
+   The colourful filled gradient is reserved for brand marks / text / charts.
+---------------------------------------------------------------------------- */
+@property --shimmer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Gradient-border via background-clip — renders an even 1.25px edge on every
+   side (incl. rounded pills), avoiding the subpixel unevenness of the
+   mask-composite approach. */
+.shimmer {
+  position: relative;
+  border: 1.25px solid transparent;
+  background:
+    linear-gradient(#0d0d0f, #0d0d0f) padding-box,
+    conic-gradient(
+      from var(--shimmer-angle),
+      rgba(10, 10, 15, 0),
+      rgba(30, 30, 38, 0.8),
+      rgba(55, 55, 65, 1),
+      rgba(70, 70, 82, 1),
+      rgba(55, 55, 65, 1),
+      rgba(30, 30, 38, 0.8),
+      rgba(10, 10, 15, 0)
+    )
+      border-box;
+  color: var(--color-text-primary);
+  animation: shimmer-spin 3s linear infinite;
+}
+.shimmer:hover {
+  background:
+    linear-gradient(#0d0d0f, #0d0d0f) padding-box,
+    conic-gradient(
+      from var(--shimmer-angle),
+      rgba(20, 20, 28, 0),
+      rgba(60, 60, 72, 0.9),
+      rgba(95, 95, 110, 1),
+      rgba(120, 120, 138, 1),
+      rgba(95, 95, 110, 1),
+      rgba(60, 60, 72, 0.9),
+      rgba(20, 20, 28, 0)
+    )
+      border-box;
+}
+@keyframes shimmer-spin {
+  to {
+    --shimmer-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Holo shimmer — the signature revelis-app treatment (HOLO_SHIMMER stops).
+   A deep-black fill wrapped by a travelling iridescent light streak:
+   pink → white chrome highlight → lavender → blue, looped. Reserved for
+   hero surfaces (primary CTA, logo ring, live cards, header marks) — the
+   same restraint the mobile app uses so it stays special.
+---------------------------------------------------------------------------- */
+.holo {
+  position: relative;
+  border: 1.25px solid transparent;
+  background:
+    linear-gradient(#0d0d0f, #0d0d0f) padding-box,
+    conic-gradient(
+      from var(--shimmer-angle),
+      rgba(10, 10, 15, 0),
+      rgba(120, 80, 170, 0.45),
+      #ff8fc4,
+      #ffffff,
+      #c58cff,
+      #7fa8ff,
+      rgba(120, 80, 170, 0.45),
+      rgba(10, 10, 15, 0)
+    )
+      border-box;
+  color: var(--color-text-primary);
+  animation: shimmer-spin 3.5s linear infinite;
+}
+/* Variant kept for small chips / icon tiles — same 1.25px edge everywhere. */
+.holo-thin {
+  border-width: 1.25px;
+}
+.holo:hover {
+  animation-duration: 1.8s;
+}
+/* Soft outer bloom — pair with .holo on cards you want to feel "live" */
+.glow-holo {
+  box-shadow:
+    0 0 0 1px rgba(197, 140, 255, 0.28),
+    0 12px 55px -16px rgba(150, 100, 255, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo {
+    animation: none;
+  }
+}
+
+/* Animated iridescent text — the holo gradient panning across glyphs */
+.holo-text {
+  background-image: linear-gradient(
+    100deg,
+    #ff8fc4,
+    #ffffff,
+    #c58cff,
+    #7fa8ff,
+    #ff8fc4
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo-pan 4s linear infinite;
+}
+@keyframes holo-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-text {
+    animation: none;
+  }
+}
+
+/* Active nav indicator — the holo gradient travelling down a thin vertical
+   bar. Same iridescent stops as .holo-text, panned along the Y axis. */
+.holo-bar {
+  background-image: linear-gradient(
+    180deg,
+    #ff8fc4,
+    #ffffff,
+    #c58cff,
+    #7fa8ff,
+    #ff8fc4
+  );
+  background-size: auto 200%;
+  animation: holo-pan-y 4s linear infinite;
+}
+@keyframes holo-pan-y {
+  to {
+    background-position: center 200%;
+  }
+}
+
+/* All dashboard icons (lucide) render white, regardless of any accent or
+   tone color set per-usage. Scoped to the dashboard shell; charts and the
+   holo logo mark are untouched since they aren't .lucide glyphs. */
+.icons-white .lucide {
+  color: #fff !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-bar {
+    animation: none;
+  }
+}
+
+/* Recharts focuses its SVG surface on hover/click — kill the default blue
+   browser focus outline so no rectangle frames the plot area. */
+.recharts-wrapper:focus,
+.recharts-wrapper:focus-visible,
+.recharts-surface:focus,
+.recharts-surface:focus-visible,
+.recharts-wrapper svg:focus,
+.recharts-wrapper svg:focus-visible {
+  outline: none;
+}
+
+/* Frosted card surface */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--color-stroke);
+  backdrop-filter: blur(12px);
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d36;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4252;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 95, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 59, 95, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 95, 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s infinite;
+}
+
+/* ----------------------------------------------------------------------------
+   Skeleton — calm sweeping-sheen loading placeholder. Mirrors the revelis-app
+   skeleton system: a dark resting block with a single soft highlight band that
+   travels across it (premium, not flashy). One CSS animation, GPU-friendly
+   (transform only), reduced-motion aware.
+---------------------------------------------------------------------------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #1b1e27;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
